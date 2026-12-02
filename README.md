@@ -10,37 +10,11 @@ Mimir runs locally on your machine with [Ollama](https://ollama.com) (plus optio
 
 Mimir separates the desktop shell, the local HTTP/WebSocket coordinator daemon, and the React renderer:
 
-```text
-+-------------------------------------------------------------------+
-| Electron Desktop Shell (electron/main.cjs, preload.cjs)           |
-+---------------------------------+---------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-| React 19 + Vite UI (renderer/)                                    |
-|  - ChatView & CommandPaletteModal (Ctrl+K, branching, Spaces)     |
-|  - ComputerPane & CanvasPane (Live Screen, Canvas, Files, Memory) |
-|  - Overview, Boardroom, Forge, Library, Vault, Routines, Settings |
-+---------------------------------+---------------------------------+
-                                  | HTTP + WebSocket (127.0.0.1)
-                                  v
-+-------------------------------------------------------------------+
-| Local Coordinator Daemon (daemon/coordinator.mjs)                 |
-|  - Agent orchestration: agent-runner.mjs, dag-swarm.mjs,          |
-|    model-council.mjs, proactive.mjs, routines.mjs, workflows.mjs  |
-|  - Execution & safety: local-exec.mjs (Playwright), sentinel.mjs, |
-|    receipt.mjs, vault.mjs, browser-guard.mjs, desktop-control.mjs |
-|  - Knowledge & synthesis: rag-engine.mjs, deep-research.mjs,      |
-|    knowledge-rsi.mjs, foundry.mjs, voice.mjs, llm-provider.mjs    |
-+---------------------------------+---------------------------------+
-                                  | Optional Python / Rust workers
-                                  v
-+-------------------------------------------------------------------+
-| Local Workers & Storage                                           |
-|  - scripts/ (voice_engine.py, foundry_builder.py,                 |
-|    creative_studio_builder.py, desktop_ctrl.py)                   |
-|  - Ollama / BYOK LLM endpoints + per-bot /workspace directories   |
-+-------------------------------------------------------------------+
+```mermaid
+flowchart TD
+  shell["Electron Desktop Shell<br/>electron/main.cjs · preload.cjs"] --> ui["React 19 + Vite UI (renderer/)<br/>ChatView · CommandPalette · ComputerPane · CanvasPane<br/>Overview · Boardroom · Forge · Library · Vault · Routines · Settings"]
+  ui -->|"HTTP + WebSocket (127.0.0.1)"| daemon["Local Coordinator Daemon<br/>daemon/coordinator.mjs<br/>Agent orchestration · Execution and safety · Knowledge and synthesis"]
+  daemon -->|"Optional Python / Rust workers"| workers["Local Workers and Storage<br/>scripts/ (voice, foundry, creative studio, desktop control)<br/>Ollama / BYOK LLM endpoints · per-bot /workspace directories"]
 ```
 
 ---
